@@ -1,0 +1,21 @@
+# Local production-like run. Put real values in .env (see .env.example).
+services:
+  mcp:
+    build: .
+    image: mcp-oauth-server-template:latest
+    env_file: .env
+    environment:
+      AUDIT_LOG_FILE: /var/log/mcp/audit.jsonl
+    ports:
+      - "3000:3000"
+    volumes:
+      - audit:/var/log/mcp
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+volumes:
+  audit:

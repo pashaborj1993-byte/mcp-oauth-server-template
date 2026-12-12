@@ -1,0 +1,45 @@
+{
+  "name": "mcp-oauth-server-template",
+  "version": "1.0.0",
+  "description": "Production-ready TypeScript template for a remote MCP server with OAuth 2.1 (MCP auth spec 2026-07-28), reliable token refresh, scopes, rate limiting and tamper-evident audit logging.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/index.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "gen:key": "tsx scripts/gen-signing-key.ts",
+    "hash:password": "tsx scripts/hash-password.ts",
+    "audit:verify": "tsx scripts/verify-audit-log.ts"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "oauth2",
+    "oauth2.1",
+    "template",
+    "typescript"
+  ],
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "@modelcontextprotocol/server": "^2.5.0",
+    "hono": "^5.0.2",
+    "jose": "^6.3.1",
+    "pino": "^10.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.5.0",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
