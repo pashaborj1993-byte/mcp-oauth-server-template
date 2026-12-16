@@ -1,5 +1,7 @@
 # MCP OAuth Server Template
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/pashaborj1993-byte-mcp-oauth-server-template-hyfv9e?v=21c7364304938030653c46a34d36e58a)](https://m8ven.ai/mcp/pashaborj1993-byte-mcp-oauth-server-template-hyfv9e?s=readme)
+
 A production-ready TypeScript template for a **remote MCP server protected by OAuth 2.1**, built to the [MCP authorization spec 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) on the official [MCP TypeScript SDK v2](https://www.npmjs.com/package/@modelcontextprotocol/server).
 
 Remote MCP connectors fail most often at login: tokens expire mid-session, refreshes race and log users out, and scopes are all-or-nothing. This template handles those cases for you, so you can concentrate on your tools.
