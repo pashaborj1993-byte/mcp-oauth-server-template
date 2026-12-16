@@ -23,8 +23,9 @@ export interface McpDeps {
  *    `WWW-Authenticate: Bearer error="insufficient_scope", scope="..."` so
  *    clients can step up, as the MCP spec describes.
  *  - `audited(...)` around every handler so each call lands in the audit log.
- *  - Tool annotations (readOnlyHint / destructiveHint) so clients can ask the
- *    user before destructive calls.
+ *  - All four tool annotations (readOnlyHint, destructiveHint, idempotentHint,
+ *    openWorldHint) set explicitly on every tool, so clients can ask the user
+ *    before destructive calls. Some directories reject tools missing any of them.
  */
 export function buildMcpServer(deps: McpDeps, authInfo: AuthInfo | undefined): McpServer {
   const server = new McpServer({ name: deps.name, version: deps.version });
@@ -67,7 +68,7 @@ export function buildMcpServer(deps: McpDeps, authInfo: AuthInfo | undefined): M
     {
       title: 'Who am I',
       description: 'Return the authenticated user, client and granted scopes.',
-      annotations: { readOnlyHint: true, openWorldHint: false }
+      annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
     },
     audited('whoami', async () => {
       const info = {
@@ -87,7 +88,7 @@ export function buildMcpServer(deps: McpDeps, authInfo: AuthInfo | undefined): M
       title: 'List notes',
       description: "List the caller's notes, newest first.",
       inputSchema: z.object({ limit: z.number().int().min(1).max(100).default(20) }),
-      annotations: { readOnlyHint: true, openWorldHint: false },
+      annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
       scopeChallenge: requireScopes(SCOPES.NOTES_READ)
     },
     audited('list_notes', async ({ limit }: { limit: number }) => {
