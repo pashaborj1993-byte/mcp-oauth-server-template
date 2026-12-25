@@ -1,6 +1,6 @@
 # MCP OAuth Server Template
 
-A production-ready TypeScript template for a **remote MCP server protected by OAuth 2.1**, built to the [MCP authorization spec 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) on the official [MCP TypeScript SDK v2](https://www.npmjs.com/package/@modelcontextprotocol/server).
+A security-focused TypeScript template for a **remote MCP server protected by OAuth 2.1**, built to the [MCP authorization spec 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) on the official [MCP TypeScript SDK v2](https://www.npmjs.com/package/@modelcontextprotocol/server).
 
 Remote MCP connectors fail most often at login: tokens expire mid-session, refreshes race and log users out, and scopes are all-or-nothing. This template handles those cases for you, so you can concentrate on your tools.
 
@@ -11,7 +11,7 @@ Remote MCP connectors fail most often at login: tokens expire mid-session, refre
 | **Reliable refresh** | Rotating refresh tokens with sliding expiry, an absolute session cap, a **grace window for lost responses and racing refreshes**, and theft detection that revokes the whole session |
 | **Scopes** | Per-tool scope requirements, scope hierarchy (`admin` ⇒ `notes:write` ⇒ `notes:read`), `403 insufficient_scope` challenges for step-up authorization |
 | **Rate limiting** | Token buckets per user+client on `/mcp`, per IP on OAuth endpoints and unauthenticated traffic, per username on failed logins. Standard `RateLimit-*` and `Retry-After` headers |
-| **Audit log** | Structured events for every auth decision, token lifecycle step and tool call. Append-only JSONL with an (optionally HMAC-keyed) **hash chain** so edits and deletions are detectable. No secrets or tool arguments are logged |
+| **Audit log** | Structured events for every auth decision, token lifecycle step and tool call. Append-only JSONL with an (optionally HMAC-keyed) **hash chain**, so an edited line or a gap is detectable (set `AUDIT_HMAC_KEY`, or the chain can be recomputed). No secrets or tool arguments are logged |
 | **Hardening** | Host and Origin validation (DNS rebinding), body size limit, strict CSP and anti-framing on the consent page, scrypt password hashing, constant-time comparisons, SSRF guard for metadata fetches, hashed secrets at rest, non-root read-only Docker image |
 | **Two modes** | `embedded`: the server is its own authorization server. `external`: validate tokens from Auth0, Keycloak, Entra ID, Okta and others via JWKS |
 | **Tested** | 80+ tests, including the **official MCP client SDK** running discovery, login, transparent refresh and step-up against the server |
@@ -118,6 +118,9 @@ Verify integrity at any time:
 AUDIT_HMAC_KEY=... npm run audit:verify -- /var/log/mcp/audit.jsonl
 # OK: 1834 records, hash chain intact.
 ```
+
+The chain can't show that lines were cut off the end of the file. The record count and the last
+`seq` can, if you keep them (or ship the log) somewhere this server can't write.
 
 Event types: `auth.token_rejected`, `auth.insufficient_scope`, `oauth.client_registered`, `oauth.login_failed`, `oauth.authorize_denied`, `oauth.code_issued`, `oauth.token_issued`, `oauth.token_refreshed`, `oauth.refresh_replay_within_grace`, `oauth.refresh_reuse_detected`, `oauth.token_revoked`, `oauth.token_error`, `mcp.tool_call`, `ratelimit.exceeded`, `http.request_rejected`.
 

@@ -1,7 +1,7 @@
 {
   "name": "mcp-oauth-server-template",
   "version": "1.0.0",
-  "description": "Production-ready TypeScript template for a remote MCP server with OAuth 2.1 (MCP auth spec 2026-07-28), reliable token refresh, scopes, rate limiting and tamper-evident audit logging.",
+  "description": "Security-focused TypeScript template for a remote MCP server with OAuth 2.1 (MCP auth spec 2026-07-28), reliable token refresh, scopes, rate limiting and tamper-evident audit logging.",
   "type": "module",
   "license": "MIT",
   "engines": {
