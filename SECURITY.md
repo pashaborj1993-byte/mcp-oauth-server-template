@@ -18,7 +18,7 @@ Please report vulnerabilities privately through GitHub's "Report a vulnerability
 | DNS rebinding / CSRF from browsers | Host header allowlist and Origin validation on the MCP endpoint |
 | Clickjacking of the consent page | `frame-ancestors 'none'`, `X-Frame-Options: DENY` |
 | Secret leakage via logs | Tokens only appear as SHA-256 fingerprints; tool arguments are hashed; logger redacts credential fields |
-| Audit log tampering | Hash chain over every record, optionally HMAC-keyed; `npm run audit:verify` |
+| Audit log tampering | Hash chain over every record, optionally HMAC-keyed; `npm run audit:verify`. Lines cut off the end are not detected: ship the log elsewhere |
 | Resource exhaustion | Body size limit, rate limits, bounded in-memory stores with expiry sweeps |
 
 ## Operational checklist
